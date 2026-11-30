@@ -583,25 +583,8 @@ def compute_SS_model_vs_model(
         if len(pred1) > 0 and len(pred2) > 0:
             pred1 = pred1[:truncate] if len(pred1) > truncate else pred1
             pred2 = pred2[:truncate] if len(pred2) > truncate else pred2
-            
-            p_string1 = (
-                scanpath1["T"][:truncate] if len(scanpath1["T"]) > truncate else scanpath1["T"]
-            )
-            
-            p_string2 = (
-                scanpath2["T"][:truncate] if len(scanpath2["T"]) > truncate else scanpath2["T"]
-            )
-            
-            # pred_time1 = []
-            # pred_time2 = []
-            
-            # for p, t_p in zip(pred1, ptime_string1):
-            #     pred_time1.extend([p for _ in range(int(t_p / tempbin))])
 
-            # for p, t_p in zip(pred2, ptime_string2):    
-            #     pred_time2.extend([p for _ in range(int(t_p / tempbin))])          
-
-            score = nw_matching(p_string1, p_string2)
+            score = nw_matching(pred1, pred2)
         else:
             score = 0
         
